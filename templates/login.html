@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Access Portal - Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body { 
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden;
+        }
+
+        /* Modern Login Card Container */
+        .login-card { 
+            background: rgba(30, 41, 59, 0.7); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); 
+            width: 100%; 
+            max-width: 420px; 
+            color: #f8fafc; 
+            text-align: center;
+        }
+
+        /* Header Shield Icon & Typography Styling */
+        .portal-header {
+            margin-bottom: 35px;
+        }
+
+        .portal-header h2 { 
+            color: #38bdf8; 
+            margin: 10px 0 5px 0; 
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .portal-header p {
+            color: #94a3b8;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Floating Input Group Design */
+        .input-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        label { 
+            display: block;
+            color: #cbd5e1; 
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Wrapper to position the eye button cleanly inside the field */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="text"], input[type="password"] { 
+            width: 100%; 
+            padding: 14px 16px; 
+            border: 1px solid #475569; 
+            border-radius: 8px; 
+            background: rgba(15, 23, 42, 0.6); 
+            color: #ffffff; 
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        /* Give right spacing for input password to prevent text hiding behind icon */
+        .password-wrapper input {
+            padding-right: 45px;
+        }
+
+        /* Glowing Action Focus States */
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        /* Interactive Eye Button Container styling */
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: auto;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle-password:hover {
+            color: #38bdf8;
+            background: none;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Interactive Command Button */
+        .submit-btn { 
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); 
+            color: white; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 16px; 
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover { 
+            background: linear-gradient(135deg, #0369a1 0%, #075985 100%); 
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+        }
+
+        /* Enhanced Warning Banner Layout */
+        .error { 
+            color: #f87171; 
+            background: rgba(127, 29, 29, 0.4); 
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 12px; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="portal-header">
+            <div style="font-size: 45px; color: #38bdf8;">🛡️</div>
+            <h2>Forensic Access Portal</h2>
+            <p>Secure Chain-of-Custody Environment</p>
+        </div>
+
+        {% if error %}
+            <div class="error">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter analyst ID" autocomplete="off" required>
+            </div>
+
+            <div class="input-group">
+                <label>Security Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="passwordField" name="password" placeholder="••••••••••••" required>
+                    <button type="button" id="toggleVisibility" class="toggle-password">👁️</button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Access Environment</button>
+        </form>
+    </div>
+
+    <script>
+        const passwordField = document.getElementById('passwordField');
+        const toggleVisibilityBtn = document.getElementById('toggleVisibility');
+
+        toggleVisibilityBtn.addEventListener('click', function () {
+            // Check current entry element field representation type
+            const isPasswordHidden = passwordField.getAttribute('type') === 'password';
+            
+            if (isPasswordHidden) {
+                passwordField.setAttribute('type', 'text');
+                this.textContent = '🔒'; // Changes to a lock or closed indicator when visible
+            } else {
+                passwordField.setAttribute('type', 'password');
+                this.textContent = '👁️'; // Reverts back to eye symbol when concealed
+            }
+        });
+    </script>
+
+</body>
+</html>

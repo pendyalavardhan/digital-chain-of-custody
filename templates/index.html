@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Chain of Custody System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body { 
+            background: radial-gradient(circle at center, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0; 
+            padding: 40px;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+        }
+
+        h2 { 
+            color: #38bdf8; 
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        h3 {
+            color: #38bdf8;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .user-status {
+            font-size: 14px;
+            font-weight: 500;
+            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logout-link {
+            color: #ef4444;
+            text-decoration: none;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .logout-link:hover {
+            color: #f87171;
+        }
+
+        .glass-card { 
+            background: rgba(30, 41, 59, 0.55); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); 
+            margin-bottom: 35px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label { 
+            color: #cbd5e1; 
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], input[type="file"] { 
+            width: 100%; 
+            padding: 12px 14px; 
+            border: 1px solid #475569; 
+            border-radius: 8px; 
+            background: rgba(15, 23, 42, 0.5); 
+            color: #ffffff; 
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        input[type="text"]:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .submit-btn { 
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); 
+            color: white; 
+            padding: 14px 28px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            font-size: 15px; 
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover { 
+            background: linear-gradient(135deg, #0369a1 0%, #075985 100%); 
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: rgba(15, 23, 42, 0.4); 
+            text-align: left;
+        }
+
+        th, td { 
+            padding: 16px 20px; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+            font-size: 14px;
+        }
+
+        th { 
+            background-color: rgba(30, 41, 59, 0.8); 
+            color: #38bdf8; 
+            text-transform: uppercase; 
+            font-size: 12px; 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { 
+            background-color: rgba(255, 255, 255, 0.02); 
+        }
+
+        .hash-text { 
+            font-family: 'Courier New', Courier, monospace; 
+            font-size: 12px; 
+            color: #e2e8f0; 
+            background: rgba(15, 23, 42, 0.6); 
+            padding: 6px 10px; 
+            border-radius: 6px; 
+            word-break: break-all; 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: inline-block;
+            max-width: 280px;
+        }
+
+        .verify-btn { 
+            background: rgba(5, 150, 105, 0.2); 
+            color: #34d399; 
+            padding: 8px 14px; 
+            font-size: 12px; 
+            border: 1px solid rgba(52, 211, 153, 0.4); 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.2s ease;
+        }
+
+        .verify-btn:hover { 
+            background: rgba(5, 150, 105, 0.4); 
+            border-color: #34d399;
+        }
+
+        .badge {
+            margin-top: 8px; 
+            font-weight: 600; 
+            font-size: 12px;
+            padding: 6px 10px; 
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-match {
+            color: #34d399; 
+            background: rgba(22, 163, 74, 0.2); 
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .badge-mismatch {
+            color: #f87171; 
+            background: rgba(220, 38, 38, 0.2); 
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        .badge-missing {
+            color: #94a3b8; 
+            background: rgba(75, 85, 99, 0.2); 
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-panel">
+            <h2>🛡️ Digital Evidence Chain-of-Custody System</h2>
+            <div class="user-status">
+                👤 Analyst ID: <span style="color: #38bdf8;">{{ user }}</span> | 
+                <a href="/logout" class="logout-link">🚪 Logout</a>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h3>Log New Evidence Asset / Transfer Record</h3>
+            <form action="/add_evidence" method="POST" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Evidence ID / Case Number</label>
+                        <input type="text" name="evidence_id" placeholder="e.g., CRIME-2026-0042" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Current Custodian (Name/Rank)</label>
+                        <input type="text" name="custodian" placeholder="e.g., Det. Vardhan" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Forensic Action / Activity</label>
+                        <input type="text" name="action_taken" placeholder="e.g., Extracted disk image" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Upload Evidence Source File</label>
+                        <input type="file" name="evidence_file" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">🔒 Secure and Log to Chain of Custody</button>
+            </form>
+        </div>
+
+        <div class="glass-card">
+            <h3>📜 Historical Forensic Audit Trail Ledger</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>Evidence ID</th>
+                            <th>File Name</th>
+                            <th>Cryptographic Hash (SHA-256)</th>
+                            <th>Custodian Name</th>
+                            <th>Action Taken</th>
+                            <th>Timestamp</th>
+                            <th>Integrity Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td><b>{{ log[0] }}</b></td>
+                            <td><span style="color: #38bdf8; font-weight: 500;">{{ log[1] }}</span></td>
+                            <td>{{ log[2] }}</td>
+                            <td><span class="hash-text">{{ log[3] }}</span></td>
+                            <td>{{ log[4] }}</td>
+                            <td>{{ log[5] }}</td>
+                            <td><span style="color: #94a3b8; font-size: 13px;">{{ log[6] }}</span></td>
+                            <td>
+                                <form action="/verify_evidence/{{ log[0] }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="verify-btn">🔍 Verify Integrity</button>
+                                </form>
+                                
+                                {% if verification_results and verification_results[log[0]] %}
+                                    <div style="margin-top: 4px;">
+                                        {% if verification_results[log[0]] == "MATCH" %}
+                                            <span class="badge badge-match">✅ Untampered</span>
+                                        {% elif verification_results[log[0]] == "MISMATCH" %}
+                                            <span class="badge badge-mismatch">🚨 TAMPERED!</span>
+                                        {% else %}
+                                            <span class="badge badge-missing">❓ File Missing</span>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
